@@ -73,6 +73,8 @@ program_mvvm/
 2. **`kantong_darah` dan `distribusi_darah` (1 : N):** Satu kantong darah yang lolos uji lab dan berstatus tersedia dapat dicatat dalam transaksi distribusi ke rumah sakit.
 3. **`rumah_sakit` dan `distribusi_darah` (1 : N):** Satu rumah sakit mitra dapat menerima banyak pengiriman kantong darah untuk pasien yang berbeda.
 
+---
+
 # Alur Program
 
 ### 1. Saat Membuka Halaman (Menampilkan Data)
