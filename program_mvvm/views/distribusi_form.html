@@ -1,0 +1,40 @@
+<div class="content-box form-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan form -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak form -->
+        <div> <!-- Pembungkus teks judul dan keterangan subjudul -->
+            <h2 class="box-title">{{form_title}}</h2> <!-- Placeholder judul dinamis (berubah otomatis antara mode Tambah atau Edit) -->
+            <p class="box-meta">Hanya kantong dengan uji lab Lolos dan stok Tersedia yang dapat dikirim</p> <!-- Teks informasi syarat kantong darah yang bisa didistribusikan -->
+        </div>
+    </div>
+
+    <form action="{{action_url}}" method="POST"> <!-- Form pengiriman data dengan URL tujuan dinamis dari ViewModel dan metode POST -->
+        <div class="form-group"> <!-- Kelompok input pertama untuk ID Distribusi -->
+            <label>ID Distribusi</label> <!-- Label keterangan kolom input ID Distribusi -->
+            <input type="text" name="id_distribusi" value="{{id_distribusi}}" readonly required> <!-- Kolom teks berisi ID otomatis dari ViewModel (readonly agar tidak bisa diubah manual) -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input kedua untuk pilihan Kantong Darah -->
+            <label>Kantong Darah (Lolos Lab &amp; Tersedia)</label> <!-- Label keterangan dropdown kantong darah -->
+            <select name="no_kantong" required> <!-- Dropdown pemilihan nomor kantong darah (wajib dipilih) -->
+                {{kantong_options}} <!-- Placeholder yang akan diisi daftar tag <option> kantong darah siap kirim oleh ViewModel -->
+            </select>
+        </div>
+        <div class="form-group"> <!-- Kelompok input ketiga untuk pilihan Rumah Sakit Tujuan -->
+            <label>Rumah Sakit Tujuan</label> <!-- Label keterangan dropdown rumah sakit -->
+            <select name="id_rs" required> <!-- Dropdown pemilihan rumah sakit tujuan (wajib dipilih) -->
+                <option value="" disabled>Pilih Rumah Sakit</option> <!-- Opsi petunjuk awal yang tidak dapat dipilih (disabled) -->
+                {{rs_options}} <!-- Placeholder yang akan diisi daftar tag <option> rumah sakit mitra oleh ViewModel -->
+            </select>
+        </div>
+        <div class="form-group"> <!-- Kelompok input keempat untuk Nama Pasien -->
+            <label>Nama Pasien Penerima</label> <!-- Label keterangan input nama pasien -->
+            <input type="text" name="nama_pasien" value="{{nama_pasien}}" placeholder="Nama lengkap pasien" required> <!-- Kolom input teks nama pasien dengan placeholder nilai lama saat mode Edit -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input kelima untuk Petugas Jaga -->
+            <label>Petugas Jaga</label> <!-- Label keterangan input nama petugas -->
+            <input type="text" name="petugas_jaga" value="{{petugas_jaga}}" placeholder="Nama petugas piket UTD" required> <!-- Kolom input teks nama petugas jaga dengan placeholder nilai lama saat mode Edit -->
+        </div>
+        <div class="form-actions"> <!-- Wadah untuk tombol-tombol aksi di bagian bawah form -->
+            <a href="index.php?entity=distribusi&action=list" class="btn-cancel">Batal</a> <!-- Tombol tautan untuk membatalkan pengisian dan kembali ke halaman daftar distribusi -->
+            <button type="submit" class="btn-add">Proses Pengiriman</button> <!-- Tombol submit untuk mengirimkan seluruh data form ke server -->
+        </div>
+    </form>
+</div>

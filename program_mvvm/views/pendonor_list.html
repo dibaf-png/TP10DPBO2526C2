@@ -1,0 +1,27 @@
+<div class="content-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan daftar tabel pendonor -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak daftar berisi judul dan tombol tambah -->
+        <div> <!-- Pembungkus teks judul utama dan keterangan subjudul -->
+            <h2 class="box-title">Daftar Pendonor</h2> <!-- Judul halaman daftar registrasi pendonor -->
+            <p class="box-meta">Data registrasi pendonor aktif dan golongan darah — Diperbarui Desember 2026</p> <!-- Teks deskripsi singkat informasi daftar pendonor -->
+        </div>
+        <a href="index.php?entity=pendonor&action=create" class="btn-add">+ Tambah Pendonor</a> <!-- Tombol tautan menuju halaman form pendaftaran pendonor baru -->
+    </div>
+
+    <div class="table-wrap"> <!-- Wadah pembungkus tabel agar tetap rapi dan responsif jika digeser ke samping -->
+        <table> <!-- Elemen tabel utama untuk menampilkan seluruh daftar pendonor -->
+            <thead> <!-- Bagian kepala tabel yang berisi nama-nama kolom -->
+                <tr> <!-- Baris judul kolom tabel -->
+                    <th width="100">ID</th> <!-- Kolom ID unik pendonor dengan lebar tetap 100 piksel -->
+                    <th>Nama Pendonor</th> <!-- Kolom nama lengkap pendonor -->
+                    <th width="110">Gol. Darah</th> <!-- Kolom badge golongan darah dan rhesus dengan lebar tetap 110 piksel -->
+                    <th width="150">No. HP</th> <!-- Kolom nomor telepon/WhatsApp pendonor dengan lebar tetap 150 piksel -->
+                    <th width="220">Tanggal Donor Terakhir</th> <!-- Kolom tanggal donor terakhir beserta badge status donor dengan lebar tetap 220 piksel -->
+                    <th width="150">Aksi</th> <!-- Kolom tombol aksi (Edit & Hapus) dengan lebar tetap 150 piksel -->
+                </tr>
+            </thead>
+            <tbody> <!-- Bagian isi/badan tabel untuk menampung seluruh baris data -->
+                {{rows}} <!-- Placeholder yang akan diganti dengan susunan tag <tr> data pendonor oleh PendonorViewModel -->
+            </tbody>
+        </table>
+    </div>
+</div>

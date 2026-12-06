@@ -1,0 +1,29 @@
+<div class="content-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan daftar tabel stok kantong darah -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak daftar berisi judul dan tombol tambah -->
+        <div> <!-- Pembungkus teks judul utama dan keterangan subjudul -->
+            <h2 class="box-title">Stok Kantong Darah</h2> <!-- Judul halaman daftar inventaris stok kantong darah -->
+            <p class="box-meta">Pemantauan komponen darah, masa kedaluwarsa, dan uji saring lab — Diperbarui Desember 2026</p> <!-- Teks deskripsi singkat fungsi pemantauan stok kantong darah -->
+        </div>
+        <a href="index.php?entity=kantong&action=create" class="btn-add">+ Input Kantong Baru</a> <!-- Tombol tautan menuju halaman form pencatatan kantong darah baru -->
+    </div>
+
+    <div class="table-wrap"> <!-- Wadah pembungkus tabel agar tetap rapi dan responsif jika digeser ke samping -->
+        <table> <!-- Elemen tabel utama untuk menampilkan seluruh daftar stok kantong darah -->
+            <thead> <!-- Bagian kepala tabel yang berisi nama-nama kolom -->
+                <tr> <!-- Baris judul kolom tabel -->
+                    <th width="110">No. Kantong</th> <!-- Kolom nomor unik kantong darah dengan lebar tetap 110 piksel -->
+                    <th>Pendonor</th> <!-- Kolom nama pendonor beserta golongan darah dan rhesusnya -->
+                    <th width="95">Komponen</th> <!-- Kolom jenis komponen darah (Whole Blood, PRC, dll.) dengan lebar tetap 95 piksel -->
+                    <th width="85">Volume</th> <!-- Kolom jumlah volume darah dalam mililiter (ml) dengan lebar tetap 85 piksel -->
+                    <th width="125">Kedaluwarsa</th> <!-- Kolom rentang tanggal pengambilan dan kedaluwarsa dengan lebar tetap 125 piksel -->
+                    <th width="115">Uji Lab</th> <!-- Kolom badge status hasil uji saring laboratorium dengan lebar tetap 115 piksel -->
+                    <th width="110">Status Stok</th> <!-- Kolom badge status ketersediaan stok kantong dengan lebar tetap 110 piksel -->
+                    <th width="150">Aksi</th> <!-- Kolom tombol aksi (Edit & Hapus) dengan lebar tetap 150 piksel -->
+                </tr>
+            </thead>
+            <tbody> <!-- Bagian isi/badan tabel untuk menampung seluruh baris data -->
+                {{rows}} <!-- Placeholder yang akan diganti dengan susunan tag <tr> data kantong darah oleh KantongDarahViewModel -->
+            </tbody>
+        </table>
+    </div>
+</div>

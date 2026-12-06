@@ -1,0 +1,31 @@
+<div class="content-box form-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan form data rumah sakit -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak form -->
+        <div> <!-- Pembungkus teks judul dan keterangan subjudul -->
+            <h2 class="box-title">{{form_title}}</h2> <!-- Placeholder judul dinamis (berubah otomatis antara mode Tambah atau Edit) -->
+            <p class="box-meta">Data rumah sakit penerima suplai kantong darah</p> <!-- Teks keterangan fungsi form input rumah sakit mitra -->
+        </div>
+    </div>
+
+    <form action="{{action_url}}" method="POST"> <!-- Form pengiriman data dengan URL tujuan dinamis dari ViewModel dan metode POST -->
+        <div class="form-group"> <!-- Kelompok input pertama untuk ID Rumah Sakit -->
+            <label>ID Rumah Sakit</label> <!-- Label keterangan kolom input ID Rumah Sakit -->
+            <input type="text" name="id_rs" value="{{id_rs}}" readonly required> <!-- Kolom teks berisi ID otomatis dari ViewModel (readonly agar tidak bisa diubah manual) -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input kedua untuk Nama Rumah Sakit -->
+            <label>Nama Rumah Sakit</label> <!-- Label keterangan input nama rumah sakit -->
+            <input type="text" name="nama_rs" value="{{nama_rs}}" placeholder="Contoh: RSUP Dr. Hasan Sadikin" required> <!-- Kolom input teks nama rumah sakit mitra dengan contoh pengisian dan nilai lama saat mode Edit -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input ketiga untuk Kota / Kabupaten -->
+            <label>Kota / Kabupaten</label> <!-- Label keterangan input lokasi kota/kabupaten rumah sakit -->
+            <input type="text" name="kota" value="{{kota}}" placeholder="Contoh: Bandung" required> <!-- Kolom input teks nama kota/kabupaten lokasi rumah sakit -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input keempat untuk Kontak Bank Darah RS -->
+            <label>Kontak Bank Darah RS</label> <!-- Label keterangan input nomor kontak unit bank darah rumah sakit -->
+            <input type="text" name="kontak_bank_darah" value="{{kontak_bank_darah}}" placeholder="Nomor telepon unit bank darah" required> <!-- Kolom input teks nomor telepon kontak bank darah rumah sakit -->
+        </div>
+        <div class="form-actions"> <!-- Wadah untuk tombol-tombol aksi di bagian bawah form -->
+            <a href="index.php?entity=rs&action=list" class="btn-cancel">Batal</a> <!-- Tombol tautan untuk membatalkan pengisian dan kembali ke halaman daftar rumah sakit -->
+            <button type="submit" class="btn-add">Simpan Data</button> <!-- Tombol submit untuk mengirimkan seluruh data form ke server -->
+        </div>
+    </form>
+</div>

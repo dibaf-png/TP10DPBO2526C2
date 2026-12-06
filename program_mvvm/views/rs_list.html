@@ -1,0 +1,26 @@
+<div class="content-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan daftar tabel rumah sakit mitra -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak daftar berisi judul dan tombol tambah -->
+        <div> <!-- Pembungkus teks judul utama dan keterangan subjudul -->
+            <h2 class="box-title">Daftar Rumah Sakit Mitra</h2> <!-- Judul halaman daftar rumah sakit mitra tujuan distribusi -->
+            <p class="box-meta">Fasilitas kesehatan tujuan distribusi darah — Diperbarui Desember 2026</p> <!-- Teks deskripsi singkat informasi daftar rumah sakit -->
+        </div>
+        <a href="index.php?entity=rs&action=create" class="btn-add">+ Tambah Rumah Sakit</a> <!-- Tombol tautan menuju halaman form pendaftaran rumah sakit mitra baru -->
+    </div>
+
+    <div class="table-wrap"> <!-- Wadah pembungkus tabel agar tetap rapi dan responsif jika digeser ke samping -->
+        <table> <!-- Elemen tabel utama untuk menampilkan seluruh daftar rumah sakit mitra -->
+            <thead> <!-- Bagian kepala tabel yang berisi nama-nama kolom -->
+                <tr> <!-- Baris judul kolom tabel -->
+                    <th width="100">ID RS</th> <!-- Kolom ID unik rumah sakit dengan lebar tetap 100 piksel -->
+                    <th>Nama Rumah Sakit</th> <!-- Kolom nama lengkap rumah sakit mitra -->
+                    <th width="160">Kota</th> <!-- Kolom nama kota/kabupaten lokasi rumah sakit dengan lebar tetap 160 piksel -->
+                    <th width="180">Kontak Bank Darah</th> <!-- Kolom nomor telepon unit bank darah rumah sakit dengan lebar tetap 180 piksel -->
+                    <th width="150">Aksi</th> <!-- Kolom tombol aksi (Edit & Hapus) dengan lebar tetap 150 piksel -->
+                </tr>
+            </thead>
+            <tbody> <!-- Bagian isi/badan tabel untuk menampung seluruh baris data -->
+                {{rows}} <!-- Placeholder yang akan diganti dengan susunan tag <tr> data rumah sakit oleh RumahSakitViewModel -->
+            </tbody>
+        </table>
+    </div>
+</div>

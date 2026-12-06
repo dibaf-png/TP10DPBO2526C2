@@ -1,0 +1,62 @@
+<div class="content-box form-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan form -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak form -->
+        <div> <!-- Pembungkus teks judul dan keterangan subjudul -->
+            <h2 class="box-title">{{form_title}}</h2> <!-- Placeholder judul dinamis (berubah otomatis antara mode Tambah atau Edit) -->
+            <p class="box-meta">Pencatatan hasil penyadapan dan status uji laboratorium</p> <!-- Teks keterangan fungsi form input kantong darah -->
+        </div>
+    </div>
+
+    <form action="{{action_url}}" method="POST"> <!-- Form pengiriman data dengan URL tujuan dinamis dari ViewModel dan metode POST -->
+        <div class="form-group"> <!-- Kelompok input pertama untuk Nomor Kantong Darah -->
+            <label>Nomor Kantong</label> <!-- Label keterangan kolom input Nomor Kantong -->
+            <input type="text" name="no_kantong" value="{{no_kantong}}" readonly required> <!-- Kolom teks berisi nomor kantong otomatis dari ViewModel (readonly agar tidak bisa diubah manual) -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input kedua untuk pemilihan Pendonor -->
+            <label>Pendonor</label> <!-- Label keterangan dropdown pendonor -->
+            <select name="id_pendonor" required> <!-- Dropdown pemilihan pendonor pemilik kantong darah (wajib dipilih) -->
+                <option value="" disabled>Pilih Pendonor</option> <!-- Opsi petunjuk awal yang tidak dapat dipilih (disabled) -->
+                {{pendonor_options}} <!-- Placeholder yang akan diisi daftar tag <option> pendonor oleh KantongDarahViewModel -->
+            </select>
+        </div>
+        <div class="form-row"> <!-- Baris pembungkus grid untuk menjejerkan dua kolom input (Komponen Darah & Volume) secara berdampingan -->
+            <div class="form-group"> <!-- Kolom kiri untuk pilihan Komponen Darah -->
+                <label>Komponen Darah</label> <!-- Label keterangan dropdown komponen darah -->
+                <select name="komponen" required> <!-- Dropdown pemilihan jenis komponen darah (wajib dipilih) -->
+                    {{komponen_options}} <!-- Placeholder opsi komponen darah (Whole Blood, PRC, Trombosit, Plasma) dari ViewModel -->
+                </select>
+            </div>
+            <div class="form-group"> <!-- Kolom kanan untuk input Volume Darah -->
+                <label>Volume (ml)</label> <!-- Label keterangan input volume darah dalam satuan mililiter -->
+                <input type="number" name="volume_ml" value="{{volume_ml}}" min="50" max="500" required> <!-- Kolom input angka volume darah dengan batasan minimal 50 ml dan maksimal 500 ml -->
+            </div>
+        </div>
+        <div class="form-row"> <!-- Baris pembungkus grid untuk menjejerkan dua kolom tanggal secara berdampingan -->
+            <div class="form-group"> <!-- Kolom kiri untuk Tanggal Pengambilan -->
+                <label>Tanggal Pengambilan</label> <!-- Label keterangan input tanggal pengambilan darah -->
+                <input type="date" name="tgl_ambil" value="{{tgl_ambil}}" required> <!-- Pemilih tanggal (date picker) pengambilan darah dengan nilai default/lama dari ViewModel -->
+            </div>
+            <div class="form-group"> <!-- Kolom kanan untuk Tanggal Kedaluwarsa -->
+                <label>Tanggal Kedaluwarsa</label> <!-- Label keterangan input tanggal kedaluwarsa kantong darah -->
+                <input type="date" name="tgl_kedaluwarsa" value="{{tgl_kedaluwarsa}}" required> <!-- Pemilih tanggal (date picker) kedaluwarsa dengan nilai default (+35 hari) atau data lama dari ViewModel -->
+            </div>
+        </div>
+        <div class="form-row"> <!-- Baris pembungkus grid untuk menjejerkan dua kolom status (Uji Lab & Stok) secara berdampingan -->
+            <div class="form-group"> <!-- Kolom kiri untuk Status Uji Lab -->
+                <label>Status Uji Lab</label> <!-- Label keterangan dropdown status hasil uji laboratorium -->
+                <select name="status_uji_lab" required> <!-- Dropdown pemilihan status uji lab (wajib dipilih) -->
+                    {{uji_lab_options}} <!-- Placeholder opsi status uji lab (Proses, Lolos, Reaktif) dari ViewModel -->
+                </select>
+            </div>
+            <div class="form-group"> <!-- Kolom kanan untuk Status Stok -->
+                <label>Status Stok</label> <!-- Label keterangan dropdown status ketersediaan stok -->
+                <select name="status_stok" required> <!-- Dropdown pemilihan status stok kantong darah (wajib dipilih) -->
+                    {{stok_options}} <!-- Placeholder opsi status stok (Tersedia, Terkirim, Dimusnahkan) dari ViewModel -->
+                </select>
+            </div>
+        </div>
+        <div class="form-actions"> <!-- Wadah untuk tombol-tombol aksi di bagian bawah form -->
+            <a href="index.php?entity=kantong&action=list" class="btn-cancel">Batal</a> <!-- Tombol tautan untuk membatalkan pengisian dan kembali ke halaman daftar kantong darah -->
+            <button type="submit" class="btn-add">Simpan Data</button> <!-- Tombol submit untuk mengirimkan seluruh data form ke server -->
+        </div>
+    </form>
+</div>

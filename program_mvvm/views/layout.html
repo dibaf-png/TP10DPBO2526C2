@@ -1,0 +1,277 @@
+<!DOCTYPE html> <!-- Mendeklarasikan tipe dokumen sebagai standar HTML5 -->
+<html lang="id"> <!-- Elemen akar HTML dengan pengaturan bahasa utama Bahasa Indonesia -->
+<head> <!-- Bagian kepala dokumen untuk metadata, judul halaman, dan aturan gaya (CSS) -->
+    <meta charset="UTF-8"> <!-- Mengatur pengodean karakter ke UTF-8 agar semua simbol dan huruf tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mengatur skala tampilan agar responsif di layar HP maupun desktop -->
+    <title>UTD PMI — Sistem Informasi Bank Darah</title> <!-- Judul halaman yang muncul pada tab browser -->
+    <style> /* Mulai blok aturan CSS internal untuk mengatur tampilan antarmuka */
+        * { /* Selector universal untuk mereset margin dan padding bawaan seluruh elemen HTML (catatan: pastikan memakai tanda * bukan -) */
+            box-sizing: border-box; /* Menghitung padding dan border ke dalam total lebar/tinggi elemen */
+            margin: 0; /* Menghapus jarak luar bawaan browser */
+            padding: 0; /* Menghapus jarak dalam bawaan browser */
+        }
+        body { /* Pengaturan gaya dasar untuk seluruh badan halaman */
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* Mengatur jenis font modern yang bersih dan mudah dibaca */
+            background-color: #f4f6f8; /* Memberi warna latar belakang abu-abu sangat muda yang lembut di mata */
+            color: #1e293b; /* Mengatur warna teks utama menjadi abu-abu gelap */
+            font-size: 14px; /* Ukuran huruf standar halaman sebesar 14 piksel */
+            line-height: 1.5; /* Jarak antarbaris teks sebesar 1.5 kali ukuran huruf agar nyaman dibaca */
+        }
+
+        /* Hero Header Banner */
+        .hero-header { /* Gaya untuk bagian banner kepala berwarna merah khas PMI di bagian atas */
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%); /* Gradasi warna merah tua diagonal */
+            color: #ffffff; /* Mengatur warna teks di dalam banner menjadi putih */
+            text-align: center; /* Meratakan seluruh teks dan menu navigasi ke tengah */
+            padding: 42px 20px 64px 20px; /* Jarak dalam banner (bawah dibuat lebih lebar untuk efek tumpukan kartu) */
+        }
+        .hero-header h1 { /* Gaya untuk judul utama di dalam header */
+            font-size: 26px; /* Ukuran huruf judul besar */
+            font-weight: 700; /* Ketebalan huruf tebal (bold) */
+            letter-spacing: 0.3px; /* Memberi sedikit jarak antarhuruf */
+            margin-bottom: 8px; /* Jarak bawah antara judul dan subjudul */
+        }
+        .hero-header p { /* Gaya untuk teks deskripsi singkat di bawah judul header */
+            font-size: 14px; /* Ukuran huruf subjudul */
+            color: #fecaca; /* Warna merah muda pucat agar kontras tapi tetap harmonis dengan latar merah */
+            margin-bottom: 22px; /* Jarak bawah sebelum deretan tombol navigasi */
+        }
+        .hero-nav { /* Wadah menu navigasi utama */
+            display: flex; /* Menggunakan Flexbox agar tombol navigasi sejajar horizontal */
+            justify-content: center; /* Memposisikan tombol-tombol navigasi di tengah */
+            flex-wrap: wrap; /* Mengizinkan tombol turun ke baris baru jika layar sempit */
+            gap: 10px; /* Jarak antartombol navigasi sebesar 10 piksel */
+        }
+        .hero-nav a { /* Gaya untuk setiap tautan tombol menu navigasi */
+            background-color: #dc2626; /* Warna latar merah cerah */
+            color: #ffffff; /* Warna teks putih */
+            text-decoration: none; /* Menghilangkan garis bawah bawaan tautan */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+            font-size: 13.5px; /* Ukuran huruf tombol menu */
+            padding: 9px 20px; /* Jarak dalam tombol (atas-bawah 9px, kiri-kanan 20px) */
+            border-radius: 6px; /* Membuat sudut tombol sedikit membulat */
+            border: 1px solid rgba(255, 255, 255, 0.18); /* Garis tepi putih transparan tipis */
+            transition: all 0.15s ease; /* Animasi transisi halus saat kursor diarahkan (hover) */
+        }
+        .hero-nav a:hover { /* Efek tampilan tombol navigasi saat disentuh kursor */
+            background-color: #ffffff; /* Mengubah latar tombol menjadi putih */
+            color: #7f1d1d; /* Mengubah warna teks menjadi merah tua */
+            transform: translateY(-1px); /* Efek tombol sedikit terangkat ke atas */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Menambahkan bayangan lembut di bawah tombol */
+        }
+
+        /* Main White Card Container */
+        .container { /* Wadah pembungkus konten utama di tengah layar */
+            max-width: 1080px; /* Membatasi lebar maksimal area konten agar tetap proporsional di layar lebar */
+            margin: -34px auto 40px auto; /* Margin atas negatif (-34px) agar kartu konten menumpuk sedikit ke atas banner merah */
+            padding: 0 20px; /* Jarak aman kiri-kanan agar tidak menempel ke tepi layar HP */
+        }
+        .content-box { /* Gaya kotak kartu putih tempat tabel atau form ditampilkan */
+            background-color: #ffffff; /* Latar belakang putih bersih */
+            border-radius: 10px; /* Sudut kotak membulat */
+            padding: 28px 30px; /* Jarak dalam di sekeliling konten kartu */
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); /* Efek bayangan lembut agar kartu tampak melayang */
+            border: 1px solid #e2e8f0; /* Garis tepi tipis berwarna abu-abu terang */
+        }
+        .form-box { /* Pengaturan khusus untuk kotak yang berisi form input */
+            max-width: 620px; /* Membatasi lebar form agar tidak terlalu melebar dan nyaman diisi */
+            margin: 0 auto; /* Memposisikan kotak form tepat di tengah container */
+        }
+        .box-top { /* Bagian atas di dalam kartu konten (berisi judul halaman dan tombol tambah) */
+            display: flex; /* Menggunakan Flexbox untuk menyejajarkan judul di kiri dan tombol di kanan */
+            justify-content: space-between; /* Mendorong elemen pertama ke kiri mentok dan elemen kedua ke kanan mentok */
+            align-items: flex-end; /* Menyejajarkan bagian bawah teks dan tombol */
+            flex-wrap: wrap; /* Membungkus ke bawah jika layar terlalu sempit */
+            gap: 14px; /* Jarak antar-elemen saat layar menyempit */
+            margin-bottom: 20px; /* Jarak bawah sebelum masuk ke tabel atau form */
+        }
+        .box-title { /* Gaya untuk judul di dalam kartu konten */
+            font-size: 23px; /* Ukuran huruf judul kartu */
+            font-weight: 700; /* Ketebalan huruf bold */
+            color: #7f1d1d; /* Warna merah tua selaras dengan tema header */
+            margin-bottom: 4px; /* Jarak kecil ke teks subjudul di bawahnya */
+        }
+        .box-meta { /* Gaya untuk teks keterangan/subjudul di bawah judul kartu */
+            font-size: 13px; /* Ukuran huruf lebih kecil */
+            color: #475569; /* Warna abu-abu sedang */
+        }
+
+        /* Buttons */
+        .btn-add { /* Gaya untuk tombol utama (Tambah Data / Simpan / Proses) */
+            background-color: #991b1b; /* Warna latar merah tua */
+            color: #ffffff; /* Warna teks putih */
+            text-decoration: none; /* Menghilangkan garis bawah jika dipakai pada tag <a> */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+            font-size: 13px; /* Ukuran huruf tombol */
+            padding: 9px 16px; /* Jarak dalam tombol */
+            border-radius: 6px; /* Sudut tombol membulat */
+            border: none; /* Menghilangkan garis tepi bawaan tag <button> */
+            cursor: pointer; /* Mengubah kursor menjadi ikon tangan saat diarahkan */
+            display: inline-block; /* Membuat tombol menyesuaikan ukuran isinya namun tetap bisa diberi padding */
+            transition: background-color 0.15s ease; /* Animasi perubahan warna latar saat hover */
+        }
+        .btn-add:hover { /* Efek hover untuk tombol utama */
+            background-color: #7f1d1d; /* Menggelapkan warna merah saat disentuh kursor */
+        }
+        .btn-cancel { /* Gaya untuk tombol batal kembali ke halaman daftar */
+            background-color: #e2e8f0; /* Warna latar abu-abu terang */
+            color: #334155; /* Warna teks abu-abu gelap */
+            text-decoration: none; /* Menghilangkan garis bawah tautan */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+            font-size: 13px; /* Ukuran huruf tombol */
+            padding: 9px 16px; /* Jarak dalam tombol */
+            border-radius: 6px; /* Sudut tombol membulat */
+            display: inline-block; /* Mengatur perilaku tampilan kotak tombol */
+        }
+        .btn-cancel:hover { /* Efek hover untuk tombol batal */
+            background-color: #cbd5e1; /* Warna abu-abu sedikit lebih gelap saat disentuh kursor */
+        }
+        /* Kompatibilitas tombol aksi dari ViewModel (btn-warning / btn-danger) */
+        .btn, .btn-sm { /* Gaya dasar untuk tombol kecil Edit dan Hapus di dalam tabel yang dihasilkan ViewModel */
+            text-decoration: none; /* Menghilangkan garis bawah tautan */
+            font-size: 12px; /* Ukuran huruf kecil agar pas di kolom tabel */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+            padding: 4px 10px; /* Jarak dalam tombol kecil */
+            border-radius: 4px; /* Sudut membulat kecil */
+            display: inline-block; /* Agar tombol Edit dan Hapus berjejer rapi ke samping */
+            margin-right: 4px; /* Jarak kecil di sebelah kanan tombol */
+        }
+        .btn-warning { /* Gaya warna kuning lembut untuk tombol Edit */
+            background-color: #fef3c7; /* Latar kuning pastel */
+            color: #92400e; /* Teks cokelat keemasan gelap */
+            border: 1px solid #fcd34d; /* Garis tepi kuning */
+        }
+        .btn-warning:hover { /* Efek hover untuk tombol Edit */
+            background-color: #fde68a; /* Latar kuning sedikit lebih pekat saat diarahkan kursor */
+        }
+        .btn-danger { /* Gaya warna merah lembut untuk tombol Hapus */
+            background-color: #fee2e2; /* Latar merah muda pastel */
+            color: #991b1b; /* Teks merah tua */
+            border: 1px solid #fca5a5; /* Garis tepi merah muda */
+        }
+        .btn-danger:hover { /* Efek hover untuk tombol Hapus */
+            background-color: #fecaca; /* Latar merah muda sedikit lebih pekat saat diarahkan kursor */
+        }
+
+        /* Badges dari ViewModel */
+        .badge { /* Gaya label penanda (badge) untuk status uji lab, stok, dan golongan darah */
+            display: inline-block; /* Membuat badge membungkus teks secara ringkas */
+            font-size: 12px; /* Ukuran huruf kecil */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+            padding: 2px 8px; /* Jarak dalam badge */
+            border-radius: 4px; /* Sudut membulat */
+        }
+        .bg-danger { background-color: #fee2e2; color: #991b1b; } /* Warna badge merah untuk golongan darah atau status Reaktif */
+        .bg-success { background-color: #dcfce7; color: #15803d; } /* Warna badge hijau untuk status Lolos uji lab atau Sudah Donor */
+        .bg-warning { background-color: #fef3c7; color: #92400e; } /* Warna badge kuning untuk status Calon Pendonor */
+        .bg-secondary { background-color: #e2e8f0; color: #334155; } /* Warna badge abu-abu untuk status Proses */
+        .bg-primary { background-color: #dbeafe; color: #1d4ed8; } /* Warna badge biru untuk status stok Tersedia */
+        .bg-info { background-color: #e0f2fe; color: #0369a1; } /* Warna badge biru muda untuk status stok Terkirim */
+        .text-muted { color: #64748b; } /* Class utilitas untuk warna teks abu-abu pudar */
+        .fw-bold { font-weight: 700; } /* Class utilitas untuk menebalkan huruf */
+
+        /* Tables */
+        .table-wrap { /* Pembungkus tabel agar bisa digeser horizontal (scroll) jika layar terlalu sempit */
+            overflow-x: auto; /* Mengaktifkan scroll horizontal otomatis saat tabel melebar */
+        }
+        table { /* Gaya dasar elemen tabel */
+            width: 100%; /* Memenuhi seluruh lebar kartu konten */
+            border-collapse: collapse; /* Menggabungkan garis batas antarsel agar tidak ganda */
+        }
+        thead th { /* Gaya untuk sel judul kolom di bagian atas tabel */
+            background-color: #7f1d1d; /* Latar belakang merah tua */
+            color: #ffffff; /* Teks putih */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+            font-size: 13px; /* Ukuran huruf kepala tabel */
+            padding: 12px 14px; /* Jarak dalam sel kepala tabel */
+            text-align: left; /* Meratakan teks judul kolom ke kiri */
+            border-right: 1px solid rgba(255, 255, 255, 0.15); /* Garis pemisah tipis antarkolom header */
+        }
+        thead th:last-child { /* Aturan khusus untuk kolom paling kanan pada header tabel */
+            border-right: none; /* Menghilangkan garis pemisah di sisi paling kanan */
+        }
+        tbody td { /* Gaya untuk setiap sel data di dalam badan tabel */
+            padding: 11px 14px; /* Jarak dalam sel data */
+            border-bottom: 1px solid #e2e8f0; /* Garis pemisah horizontal tipis antarbaris */
+            color: #1e293b; /* Warna teks data abu-abu gelap */
+        }
+        tbody tr:nth-child(even) { /* Efek zebra-striping pada baris tabel bernomor genap */
+            background-color: #f8fafc; /* Memberi warna latar abu-abu sangat tipis agar baris mudah dibedakan */
+        }
+        tbody tr:hover { /* Efek sorotan saat kursor diarahkan ke salah satu baris tabel */
+            background-color: #fff1f2; /* Mengubah warna latar baris menjadi merah muda sangat lembut */
+        }
+
+        /* Forms */
+        .form-group { /* Wadah untuk setiap pasangan label dan kolom input */
+            margin-bottom: 16px; /* Jarak bawah antarkolom input form */
+        }
+        .form-row { /* Tata letak grid dua kolom untuk menjejerkan dua input dalam satu baris */
+            display: grid; /* Mengaktifkan CSS Grid */
+            grid-template-columns: 1fr 1fr; /* Membagi lebar menjadi 2 kolom sama besar */
+            gap: 14px; /* Jarak antar-kolom kiri dan kanan sebesar 14 piksel */
+        }
+        @media (max-width: 600px) { /* Aturan responsif khusus untuk layar berukuran maksimal 600px (HP) */
+            .form-row { /* Mengubah perilaku .form-row di layar kecil */
+                grid-template-columns: 1fr; /* Mengubah tata letak menjadi 1 kolom ke bawah agar input tidak sempit */
+            }
+        }
+        label { /* Gaya untuk teks label di atas setiap input form */
+            display: block; /* Membuat label menempati satu baris penuh di atas input */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+            font-size: 13px; /* Ukuran huruf label */
+            color: #334155; /* Warna teks abu-abu gelap */
+            margin-bottom: 6px; /* Jarak bawah antara label dan kotak input */
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select { /* Gaya seragam untuk semua kotak input teks, angka, tanggal, dan dropdown select */
+            width: 100%; /* Memenuhi seluruh lebar wadah induknya */
+            padding: 9px 12px; /* Jarak dalam kotak input agar teks nyaman diketik */
+            border: 1px solid #cbd5e1; /* Garis tepi abu-abu muda */
+            border-radius: 6px; /* Sudut kotak input membulat */
+            font-size: 14px; /* Ukuran huruf di dalam input */
+            font-family: inherit; /* Mewarisi jenis font dari elemen body */
+            color: #1e293b; /* Warna teks input */
+            background-color: #ffffff; /* Latar belakang putih */
+        }
+        input:focus, select:focus { /* Efek tampilan saat kolom input sedang aktif diklik/diketik */
+            outline: none; /* Menghilangkan garis fokus biru bawaan browser */
+            border-color: #991b1b; /* Mengubah warna garis tepi menjadi merah tua */
+            box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.12); /* Menambahkan efek cahaya cincin merah lembut di sekitar input */
+        }
+        input[readonly] { /* Gaya khusus untuk kolom input yang dikunci (hanya baca, seperti ID otomatis) */
+            background-color: #f1f5f9; /* Warna latar abu-abu muda menandakan tidak bisa diedit */
+            color: #64748b; /* Warna teks abu-abu redup */
+            font-weight: 600; /* Ketebalan huruf semi-bold */
+        }
+        .form-actions { /* Wadah untuk tombol Batal dan Simpan di bagian paling bawah form */
+            display: flex; /* Menggunakan Flexbox untuk mengatur posisi tombol */
+            justify-content: flex-end; /* Memposisikan tombol-tombol ke sisi kanan bawah */
+            gap: 10px; /* Jarak antar-tombol sebesar 10 piksel */
+            margin-top: 22px; /* Jarak atas sebelum deretan tombol */
+            padding-top: 16px; /* Jarak dalam atas setelah garis pemisah */
+            border-top: 1px solid #e2e8f0; /* Garis pemisah tipis antara area input dan tombol aksi */
+        }
+    </style> <!-- Akhir blok aturan CSS internal -->
+</head>
+<body> <!-- Bagian badan utama dokumen HTML yang tampil di layar pengguna -->
+
+    <header class="hero-header"> <!-- Bagian header banner utama di bagian atas halaman -->
+        <h1>UTD PMI Bank Darah</h1> <!-- Judul utama aplikasi pada banner -->
+        <p>Selamat Datang di Sistem Manajemen Unit Transfusi Darah</p> <!-- Subjudul sambutan aplikasi -->
+        <nav class="hero-nav"> <!-- Baris menu navigasi utama antar-entitas -->
+            <a href="index.php?entity=pendonor&action=list">Pendonor</a> <!-- Tautan menu menuju halaman daftar Pendonor -->
+            <a href="index.php?entity=rs&action=list">Rumah Sakit</a> <!-- Tautan menu menuju halaman daftar Rumah Sakit -->
+            <a href="index.php?entity=kantong&action=list">Stok Kantong</a> <!-- Tautan menu menuju halaman daftar Stok Kantong Darah -->
+            <a href="index.php?entity=distribusi&action=list">Distribusi</a> <!-- Tautan menu menuju halaman daftar Distribusi Darah -->
+        </nav>
+    </header>
+
+    <main class="container"> <!-- Bagian konten utama halaman yang dibungkus wadah container -->
+        {{content}} <!-- Placeholder utama yang akan diisi oleh ViewModel dengan konten halaman spesifik (tabel atau form) -->
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<div class="content-box form-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan form data pendonor -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak form -->
+        <div> <!-- Pembungkus teks judul dan keterangan subjudul -->
+            <h2 class="box-title">{{form_title}}</h2> <!-- Placeholder judul dinamis (berubah otomatis antara mode Tambah atau Edit) -->
+            <p class="box-meta">Lengkapi informasi identitas dan golongan darah pendonor</p> <!-- Teks keterangan fungsi form input pendonor -->
+        </div>
+    </div>
+
+    <form action="{{action_url}}" method="POST"> <!-- Form pengiriman data dengan URL tujuan dinamis dari ViewModel dan metode POST -->
+        <div class="form-group"> <!-- Kelompok input pertama untuk ID Pendonor -->
+            <label>ID Pendonor</label> <!-- Label keterangan kolom input ID Pendonor -->
+            <input type="text" name="id_pendonor" value="{{id_pendonor}}" readonly required> <!-- Kolom teks berisi ID otomatis dari ViewModel (readonly agar tidak bisa diubah manual) -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input kedua untuk Nama Lengkap Pendonor -->
+            <label>Nama Lengkap</label> <!-- Label keterangan input nama pendonor -->
+            <input type="text" name="nama_pendonor" value="{{nama_pendonor}}" placeholder="Nama sesuai identitas" required> <!-- Kolom input teks nama lengkap pendonor dengan nilai lama saat mode Edit -->
+        </div>
+        <div class="form-row"> <!-- Baris pembungkus grid untuk menjejerkan dua kolom pilihan (Golongan Darah & Rhesus) secara berdampingan -->
+            <div class="form-group"> <!-- Kolom kiri untuk pilihan Golongan Darah -->
+                <label>Golongan Darah</label> <!-- Label keterangan dropdown golongan darah -->
+                <select name="gol_darah" required> <!-- Dropdown pemilihan golongan darah (wajib dipilih) -->
+                    <option value="" disabled>Pilih Golongan</option> <!-- Opsi petunjuk awal yang tidak dapat dipilih (disabled) -->
+                    {{gol_darah_options}} <!-- Placeholder opsi golongan darah (A, B, AB, O) dari PendonorViewModel -->
+                </select>
+            </div>
+            <div class="form-group"> <!-- Kolom kanan untuk pilihan Rhesus -->
+                <label>Rhesus</label> <!-- Label keterangan dropdown rhesus darah -->
+                <select name="rhesus" required> <!-- Dropdown pemilihan rhesus darah (wajib dipilih) -->
+                    <option value="" disabled>Pilih Rhesus</option> <!-- Opsi petunjuk awal yang tidak dapat dipilih (disabled) -->
+                    {{rhesus_options}} <!-- Placeholder opsi rhesus (Positif (+) atau Negatif (-)) dari PendonorViewModel -->
+                </select>
+            </div>
+        </div>
+        <div class="form-group"> <!-- Kelompok input untuk Nomor HP / WhatsApp -->
+            <label>Nomor HP / WhatsApp</label> <!-- Label keterangan input nomor telepon pendonor -->
+            <input type="text" name="no_hp" value="{{no_hp}}" placeholder="08xxxxxxxxxx" required> <!-- Kolom input teks nomor HP pendonor (wajib diisi) -->
+        </div>
+        <div class="form-group"> <!-- Kelompok input untuk Tanggal Donor Terakhir -->
+            <label>Tanggal Donor Terakhir (Kosongkan jika belum pernah)</label> <!-- Label keterangan bahwa kolom tanggal ini bersifat opsional -->
+            <input type="date" name="tgl_donor" value="{{tgl_donor}}"> <!-- Pemilih tanggal (date picker) tanpa atribut required agar boleh dikosongkan untuk calon pendonor baru -->
+        </div>
+        <div class="form-actions"> <!-- Wadah untuk tombol-tombol aksi di bagian bawah form -->
+            <a href="index.php?entity=pendonor&action=list" class="btn-cancel">Batal</a> <!-- Tombol tautan untuk membatalkan pengisian dan kembali ke halaman daftar pendonor -->
+            <button type="submit" class="btn-add">Simpan Data</button> <!-- Tombol submit untuk mengirimkan seluruh data form ke server -->
+        </div>
+    </form>
+</div>

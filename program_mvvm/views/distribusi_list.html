@@ -1,0 +1,28 @@
+<div class="content-box"> <!-- Wadah utama kartu (card) untuk membungkus tampilan daftar tabel -->
+    <div class="box-top"> <!-- Bagian kepala (header) kotak daftar berisi judul dan tombol tambah -->
+        <div> <!-- Pembungkus teks judul utama dan keterangan subjudul -->
+            <h2 class="box-title">Distribusi Darah</h2> <!-- Judul halaman daftar riwayat distribusi darah -->
+            <p class="box-meta">Log pengiriman kantong darah layak pakai ke rumah sakit mitra — Diperbarui Desember 2026</p> <!-- Teks deskripsi singkat informasi daftar log pengiriman -->
+        </div>
+        <a href="index.php?entity=distribusi&action=create" class="btn-add">+ Kirim Darah</a> <!-- Tombol tautan menuju halaman form input pengiriman darah baru -->
+    </div>
+
+    <div class="table-wrap"> <!-- Wadah pembungkus tabel agar tetap rapi dan responsif jika digeser ke samping -->
+        <table> <!-- Elemen tabel utama untuk menampilkan riwayat distribusi darah -->
+            <thead> <!-- Bagian kepala tabel yang berisi nama-nama kolom -->
+                <tr> <!-- Baris judul kolom tabel -->
+                    <th width="105">ID Kirim</th> <!-- Kolom ID distribusi dengan lebar tetap 105 piksel -->
+                    <th>Kantong Darah</th> <!-- Kolom informasi nomor kantong, golongan darah, dan komponen -->
+                    <th>Rumah Sakit Tujuan</th> <!-- Kolom nama rumah sakit penerima kiriman darah -->
+                    <th>Pasien Penerima</th> <!-- Kolom nama pasien yang menerima transfusi darah -->
+                    <th width="145">Waktu Kirim</th> <!-- Kolom tanggal dan waktu pengiriman dengan lebar tetap 145 piksel -->
+                    <th width="130">Petugas</th> <!-- Kolom nama petugas jaga yang memproses dengan lebar tetap 130 piksel -->
+                    <th width="150">Aksi</th> <!-- Kolom tombol aksi (Edit & Hapus) dengan lebar tetap 150 piksel -->
+                </tr>
+            </thead>
+            <tbody> <!-- Bagian isi/badan tabel untuk menampung seluruh baris data -->
+                {{rows}} <!-- Placeholder yang akan diganti dengan susunan tag <tr> data distribusi oleh DistribusiViewModel -->
+            </tbody>
+        </table>
+    </div>
+</div>
