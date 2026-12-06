@@ -65,6 +65,14 @@ program_mvvm/
 
 ---
 
+# Relasi Database
+
+<img width="782" height="397" alt="db_mvvm" src="https://github.com/user-attachments/assets/687acd95-27bc-4131-85f7-13eba51d8950" />
+
+1. **`pendonor` dan `kantong_darah` (1 : N):** Satu pendonor dapat mendonorkan darah berkali-kali sehingga menghasilkan banyak nomor kantong darah, sedangkan setiap kantong darah berasal dari tepat satu pendonor.
+2. **`kantong_darah` dan `distribusi_darah` (1 : N):** Satu kantong darah yang lolos uji lab dan berstatus tersedia dapat dicatat dalam transaksi distribusi ke rumah sakit.
+3. **`rumah_sakit` dan `distribusi_darah` (1 : N):** Satu rumah sakit mitra dapat menerima banyak pengiriman kantong darah untuk pasien yang berbeda.
+
 # Alur Program
 
 ### 1. Saat Membuka Halaman (Menampilkan Data)
@@ -95,13 +103,17 @@ program_mvvm/
 
 # Dokumentasi
 1. **Pendonor**
+   
    <img width="800" height="450" alt="Pendonor" src="https://github.com/user-attachments/assets/bd79b535-1737-4699-9642-45d1e3b84355" />
 
 3. **Rumah Sakit**
+   
    <img width="800" height="450" alt="Rumah_sakit" src="https://github.com/user-attachments/assets/11a124a6-80cc-4e1f-8798-b6f3cd2abbcf" />
 
 5. **Kantong Darah**
+   
    <img width="800" height="450" alt="Kantong_darah" src="https://github.com/user-attachments/assets/fb6cf83a-2e5b-4559-87d8-c708dc05304d" />
 
 7. **Distribusi Darah**
+   
    <img width="800" height="450" alt="Distribusi_darah" src="https://github.com/user-attachments/assets/43131aa1-e4a7-45c5-9b5d-46d64146f947" />
